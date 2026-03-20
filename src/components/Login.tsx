@@ -1,3 +1,14 @@
+import '../strava.css';
+
+function StravaIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10.605 0 5.58 9.602h3.308L10.605 6.2l1.717 3.402h3.308z" />
+      <path d="m15.394 9.602-1.717 3.402 1.717 3.4 1.716-3.4z" opacity=".6" />
+    </svg>
+  );
+}
+
 export default function Login() {
   function handleLogin() {
     const params = new URLSearchParams({
@@ -11,12 +22,18 @@ export default function Login() {
   }
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'monospace' }}>
-      <h1>Strava Data Explorer</h1>
-      <p>Log in with your Strava account to explore your data.</p>
-      <button onClick={handleLogin} style={{ padding: '0.75rem 1.5rem', fontSize: '1rem', cursor: 'pointer' }}>
-        Connect with Strava
-      </button>
+    <div className="login-page">
+      <div className="login-card">
+        <div className="login-logo">
+          <StravaIcon />
+        </div>
+        <h1>Strava Explorer</h1>
+        <p>Connect your Strava account to explore your training data — activities, stats, and more.</p>
+        <button className="btn-strava" onClick={handleLogin}>
+          <StravaIcon />
+          Connect with Strava
+        </button>
+      </div>
     </div>
   );
 }

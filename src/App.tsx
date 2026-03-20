@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Login from './components/Login';
 import Callback from './components/Callback';
 import Dashboard from './components/Dashboard';
+import './App.css';
 
 function isAuthenticated() {
   const stored = localStorage.getItem('strava_token');
